@@ -3,8 +3,10 @@ import { loadAssets } from "./engine/assets";
 import { registerTitleScene } from "./scenes/title";
 import { registerVillageScene } from "./scenes/village";
 import { registerInteriorScenes } from "./scenes/interior";
+import { mountHud } from "./ui/hud";
 
 loadAssets();
+mountHud();
 registerTitleScene();
 registerVillageScene();
 registerInteriorScenes();
