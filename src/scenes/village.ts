@@ -1,6 +1,7 @@
 import { k } from "../engine/kaplay";
 import { spawnNpc } from "../npc/npc";
 import { VILLAGE_NPCS } from "../npc/placements";
+import { playBgm } from "../audio";
 
 // Legend:
 //   #  wall / tree boundary
@@ -35,6 +36,8 @@ const TILE = 16;
 
 export function registerVillageScene(): void {
   k.scene("village", () => {
+    playBgm("bgm-village");
+
     k.addLevel(MAP, {
       tileWidth: TILE,
       tileHeight: TILE,
