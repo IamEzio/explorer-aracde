@@ -4,9 +4,11 @@ import { registerTitleScene } from "./scenes/title";
 import { registerVillageScene } from "./scenes/village";
 import { registerInteriorScenes } from "./scenes/interior";
 import { mountHud } from "./ui/hud";
+import { mountMobileControls } from "./ui/mobile-controls";
 
 loadAssets();
 mountHud();
+mountMobileControls();
 registerTitleScene();
 registerVillageScene();
 registerInteriorScenes();
