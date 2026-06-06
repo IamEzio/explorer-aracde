@@ -1,4 +1,6 @@
 import { k } from "../engine/kaplay";
+import { spawnNpc } from "../npc/npc";
+import { VILLAGE_NPCS } from "../npc/placements";
 
 // Legend:
 //   #  wall / tree boundary
@@ -100,5 +102,7 @@ export function registerVillageScene(): void {
 
       k.camPos(player.pos);
     });
+
+    VILLAGE_NPCS.forEach((p) => spawnNpc(p.id, p.x, p.y));
   });
 }
