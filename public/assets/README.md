@@ -19,8 +19,9 @@ All assets are public domain (CC0). Listed for record-keeping; no attribution re
   current URLs were scraped from each asset's landing page.
 - `characters/goblin.png` is the full Tiny Creatures tilemap — individual frames can be extracted
   by the KaPlay sprite factory using frame offsets. Pick any goblin-like tile from the sheet.
-- `characters/player.png` is a single hero walk frame (hero1.png). The OGA pack includes
-  hero1–hero15 as a walk cycle; additional frames are available in `/tmp/top-down/` if needed
-  for animation (not committed to keep repo size small).
+- `characters/player.png` is a 64×64 (4-column × 4-row) sprite sheet composited from the OGA
+  pack's hero1–hero15 individual frames (each 16×16). Layout: row 0 = walk-down (hero1–4),
+  row 1 = walk-left (hero5–8), row 2 = walk-right (hero9–12), row 3 = walk-up (hero13–15,
+  hero15 duplicated to fill the 4th slot). Load with KaPlay `sliceX: 4, sliceY: 4`.
 - The tile maps from Kenney Tiny Town and Tiny Dungeon use individual 16×16 tiles packed into
   a single tilemap PNG — use with KaPlay's `loadSpriteAtlas` or a tile index lookup.
