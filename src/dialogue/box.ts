@@ -14,6 +14,7 @@ export function openDialogue(name: string, bubbles: DialogueBubble[], onClose?: 
   const root = document.createElement("div");
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-label", `Dialogue with ${name}`);
+  // WCAG AA: #fff on rgba(20,20,40,0.95) → ~16:1 contrast (passes AA + AAA).
   root.style.cssText = `
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
     width: min(640px, 90vw); padding: 14px 18px; box-sizing: border-box;

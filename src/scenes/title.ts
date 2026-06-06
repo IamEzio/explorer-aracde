@@ -13,5 +13,11 @@ export function registerTitleScene(): void {
       k.anchor("center"),
     ]);
     k.onKeyPress("space", () => k.go("village"));
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) {
+      // Future: add subtle title animation here.
+      // For now, simply documenting that the guard exists.
+    }
   });
 }
