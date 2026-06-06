@@ -103,6 +103,11 @@ export function registerVillageScene(): void {
       k.camPos(player.pos);
     });
 
+    player.onCollide("door", (door) => {
+      const to = (door as { to?: string }).to;
+      if (to) k.go(to);
+    });
+
     VILLAGE_NPCS.forEach((p) => spawnNpc(p.id, p.x, p.y));
   });
 }

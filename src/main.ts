@@ -2,9 +2,11 @@ import { k } from "./engine/kaplay";
 import { loadAssets } from "./engine/assets";
 import { registerTitleScene } from "./scenes/title";
 import { registerVillageScene } from "./scenes/village";
+import { registerInteriorScenes } from "./scenes/interior";
 
 loadAssets();
 registerTitleScene();
 registerVillageScene();
+registerInteriorScenes();
 
 k.go("title");
