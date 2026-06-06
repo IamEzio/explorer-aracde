@@ -11,6 +11,7 @@ import { VILLAGE_NPCS } from "../npc/placements";
 //   w  workshop door
 //   e  education door
 //   T  tree cluster (hides cave entrance area, added in Task 17)
+//   C  hidden cave entrance (below tree cluster, goes to "cave" scene)
 //   p  player spawn (rendered as grass; player added in Task 7)
 const MAP = [
   "########################",
@@ -21,7 +22,7 @@ const MAP = [
   "#..............T.T.....#",
   "#...........p..........#",
   "#..............T.T.....#",
-  "#......................#",
+  "#................C.....#",
   "#......................#",
   "#..w........e..........#",
   "#......................#",
@@ -55,6 +56,7 @@ export function registerVillageScene(): void {
         "c": () => [k.sprite("tiny-town", { frame: 60 }), k.area(), "door", { to: "cafe" }],
         "w": () => [k.sprite("tiny-town", { frame: 60 }), k.area(), "door", { to: "workshop" }],
         "e": () => [k.sprite("tiny-town", { frame: 60 }), k.area(), "door", { to: "education" }],
+        "C": () => [k.sprite("tiny-dungeon", { frame: 30 }), k.area(), "door", { to: "cave" }],
         "p": () => [k.sprite("tiny-town", { frame: 0 })],   // grass under spawn
       },
     });
