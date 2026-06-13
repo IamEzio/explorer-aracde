@@ -1,6 +1,11 @@
 import { k } from "../engine/kaplay";
 import { spawnNpc } from "../npc/npc";
 import { INTERIOR_NPCS } from "../npc/placements";
+import { closeDialogue, isDialogueOpen, justClosedDialogue } from "../dialogue/box";
+import { AREAS } from "../content";
+import { showAreaPrompt, hideAreaPrompt, activeAreaKey } from "../ui/area-prompt";
+import { setControlsDefault } from "../ui/controls-help";
+import { hideHealthBars } from "../ui/health-bars";
 
 const TILE = 16;
 
@@ -19,6 +24,8 @@ const INTERIOR_MAP = [
 export function registerInteriorScenes(): void {
   Object.keys(INTERIOR_NPCS).forEach((sceneName) => {
     k.scene(sceneName, () => {
+      setControlsDefault();
+      hideHealthBars();
       k.addLevel(INTERIOR_MAP, {
         tileWidth: TILE,
         tileHeight: TILE,
@@ -29,18 +36,21 @@ export function registerInteriorScenes(): void {
             k.body({ isStatic: true }),
           ],
           ".": () => [k.sprite("tiny-dungeon", { frame: 0 })],
+          // Exit door is now a barrier — player can't walk through. SPACE near it leaves.
           "x": () => [
             k.sprite("tiny-dungeon", { frame: 60 }),
             k.area(),
-            "exit",
+            k.body({ isStatic: true }),
           ],
         },
       });
 
-      // Player spawn near the exit tile (so re-entry is forgiving)
+      // Player spawn in the middle of the room — far enough from both the
+      // exit tile and any NPC at row 3 that a stray SPACE press (especially
+      // a mobile tap) won't immediately leave or open a dialogue.
       const player = k.add([
         k.sprite("player", { anim: "idle-up" }),
-        k.pos(5 * TILE, 6 * TILE),
+        k.pos(6 * TILE, 4 * TILE),
         k.area({ shape: new k.Rect(k.vec2(0, 0), 12, 14) }),
         k.body(),
         k.anchor("top"),
@@ -65,10 +75,44 @@ export function registerInteriorScenes(): void {
           if (player.getCurAnim()?.name !== anim) player.play(anim);
         }
         k.camPos(player.pos);
-      });
 
-      // Exit on stepping onto exit tile — returns to village
-      player.onCollide("exit", () => k.go("village"));
+        // Exit proximity — scan MAP directly
+        let nearestExit: { dist: number } | null = null;
+        const px = player.pos.x;
+        const py = player.pos.y;
+        for (let r = 0; r < INTERIOR_MAP.length; r++) {
+          const row = INTERIOR_MAP[r];
+          for (let c = 0; c < row.length; c++) {
+            if (row[c] !== "x") continue;
+            const dx = c * TILE - px;
+            const dy = r * TILE - py;
+            const dd = Math.sqrt(dx * dx + dy * dy);
+            if (dd < 32 && (!nearestExit || dd < nearestExit.dist)) {
+              nearestExit = { dist: dd };
+            }
+          }
+        }
+        if (nearestExit) {
+          showAreaPrompt("village-exit", AREAS.village, "leave");
+        } else if (activeAreaKey() === "village-exit") {
+          hideAreaPrompt();
+        }
+
+        // SPACE to leave. Mobile A-button also triggers this via the
+        // patched k.isKeyPressed in mobile-controls.ts.
+        if (
+          !isDialogueOpen() &&
+          !justClosedDialogue() &&
+          k.isKeyPressed("space") &&
+          activeAreaKey() === "village-exit"
+        ) {
+          hideAreaPrompt();
+          closeDialogue();
+          // Pass the source scene name so village.ts can spawn the player
+          // just outside the door they exited (instead of at the "p" tile).
+          k.go("village", sceneName);
+        }
+      });
 
       INTERIOR_NPCS[sceneName].forEach((p) => spawnNpc(p.id, p.x, p.y));
 

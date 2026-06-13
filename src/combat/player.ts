@@ -8,7 +8,8 @@ export type PlayerCombat = {
   useAttack(): void;
 };
 
-const MAX_HP = 3;
+const MAX_HP = 5;
+export const PLAYER_MAX_HP = MAX_HP;
 const IFRAME_MS = 800;
 const DASH_CD_MS = 800;
 const ATTACK_CD_MS = 300;

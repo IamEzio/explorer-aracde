@@ -1,4 +1,4 @@
-export type BossState = "rest" | "charge" | "puddle";
+export type BossState = "rest" | "charge";
 export type Boss = {
   hp(): number;
   alive(): boolean;
@@ -8,9 +8,10 @@ export type Boss = {
   advance(deltaMs: number): void;
 };
 
-const MAX_HP = 4;
+const MAX_HP = 5;
+export const BOSS_MAX_HP = MAX_HP;
 const PHASE_MS = 1500;
-const ORDER: BossState[] = ["rest", "charge", "puddle"];
+const ORDER: BossState[] = ["rest", "charge"];
 
 export function createBoss(): Boss {
   let hp = MAX_HP;

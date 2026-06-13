@@ -5,8 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Anshuman's World</title>
     <style>
-      html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
-      #game { display: block; margin: 0 auto; image-rendering: pixelated; }
+      html, body { margin: 0; padding: 0; background: #000; overflow: hidden; height: 100%; }
+      /* Canvas always fills the viewport. KaPlay renders to a fixed 960×720
+         bitmap; CSS scales that bitmap to the viewport. Desktop preserves
+         aspect (contain → small bars); mobile fills (cover → minor crop).
+         !important because KaPlay sets inline width/height on the canvas. */
+      #game {
+        display: block;
+        image-rendering: pixelated;
+        width: 100vw !important;
+        height: 100vh !important;
+        object-fit: contain;
+      }
+
+      /* Mobile pad: hidden on desktop; visible (grid) on touch / narrow viewports. */
+      .mobile-pad { display: none; }
+
+      @media (pointer: coarse), (max-width: 700px) {
+        /* contain instead of cover so the full title (and other UI text) is
+           visible without being cropped by the portrait-mobile aspect mismatch.
+           Small CSS letterbox bars appear above/below the game area — they
+           sit behind the always-visible UI overlays. */
+        #game { object-fit: contain; }
+        .mobile-pad { display: grid; }
+        /* Hide the bottom-left controls help on mobile — the arcade pad
+           takes its place. */
+        .controls-help { display: none !important; }
+        /* Dialogue box: move from bottom-of-screen (where it overlapped the
+           arcade pad) to the top — between the top navbar and the canvas. */
+        .dialogue-box {
+          top: 64px !important;
+          bottom: auto !important;
+          max-width: min(92vw, 600px) !important;
+        }
+      }
     </style>
   </head>
   <body>

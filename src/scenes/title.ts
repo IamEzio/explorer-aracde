@@ -1,4 +1,5 @@
 import { k } from "../engine/kaplay";
+import { closeDialogue } from "../dialogue/box";
 
 export function registerTitleScene(): void {
   k.scene("title", () => {
@@ -12,7 +13,7 @@ export function registerTitleScene(): void {
       k.pos(k.center().x, k.center().y + 10),
       k.anchor("center"),
     ]);
-    k.onKeyPress("space", () => k.go("village"));
+    k.onKeyPress("space", () => { closeDialogue(); k.go("village"); });
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduced) {

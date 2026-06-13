@@ -1,7 +1,15 @@
 import { k } from "../engine/kaplay";
 import { getNpc, type NpcId } from "../content";
-import { openDialogue, isDialogueOpen } from "../dialogue/box";
+import {
+  openDialogue,
+  isDialogueOpen,
+  justClosedDialogue,
+  activeDialogueOwner,
+  closeDialogue,
+} from "../dialogue/box";
 import { markNpcSpoken } from "../persistence";
+
+const WALK_AWAY_THRESHOLD = 40; // px — dialogue auto-closes past this distance
 
 export function spawnNpc(id: NpcId, x: number, y: number): void {
   const data = getNpc(id);
@@ -54,9 +62,17 @@ export function spawnNpc(id: NpcId, x: number, y: number): void {
     if (
       dist < 24 &&
       (k.isKeyPressed("space") || k.isKeyPressed("e")) &&
-      !isDialogueOpen()
+      !isDialogueOpen() &&
+      !justClosedDialogue()
     ) {
-      openDialogue(data.name, data.greeting, () => markNpcSpoken(id));
+      openDialogue(data.name, data.greeting, () => markNpcSpoken(id), id);
+    }
+
+    // Auto-close: if THIS NPC owns the active dialogue and the player has
+    // walked away, dismiss it. Only affects this NPC's own dialogue —
+    // unrelated NPCs nearby don't close other conversations.
+    if (activeDialogueOwner() === id && dist > WALK_AWAY_THRESHOLD) {
+      closeDialogue();
     }
   });
 }
